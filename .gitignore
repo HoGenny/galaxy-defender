@@ -1,0 +1,16 @@
+# ===== OS =====
+.DS_Store
+
+# ===== Eclipse =====
+.classpath
+.project
+.settings/
+
+# ===== Java build outputs =====
+bin/
+*.class
+
+# ===== Logs / temp =====
+*.log
+
+scores.txt
