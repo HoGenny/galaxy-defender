@@ -51,6 +51,14 @@
 2. **메인 클래스 `ShootingGame`** 을 실행합니다.  
    - 패키지명은 `javaFinal` 기준입니다.
 
+### 2) 터미널에서 실행
+저장소 루트에서 실행해야 `images/`, `sounds/` 리소스를 찾을 수 있습니다.
+
+```bash
+javac -encoding UTF-8 -d bin src/javaFinal/*.java
+java -cp bin javaFinal.ShootingGame
+```
+
 > `JDK 17` 이상 환경을 권장합니다.
 
 ---
