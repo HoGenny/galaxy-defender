@@ -1,57 +1,33 @@
-# 🚀 Galaxy Defender: Infinite Stages
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.webp" /><img src="docs/cover-light.webp" width="100%" alt="Galaxy Defender: Java Swing으로 만든 무한 스테이지 종스크롤 슈팅 게임. 스테이지 전환, 보스전, Top 5 리더보드 화면" /></picture>
 
-**Java Swing 기반의 2D 종스크롤 슈팅 게임**입니다.  
-플레이어가 우주선을 조작해 끊임없이 등장하는 적을 격파하고 점수를 올리며, **일정 점수 달성 시 보스전 → 보스 처치 시 스테이지 상승**으로 이어지는 **무한 스테이지(Infinite Stages)** 구조로 설계되었습니다.
+**Java Swing으로 만든 무한 스테이지 종스크롤 슈팅 게임입니다.**
 
----
+> 2025.12 · 개인 프로젝트 · Java 프로그래밍 기말 프로젝트
 
-## ✨ 주요 기능 (Key Features)
+우주선을 조작해 끊임없이 나오는 적을 격파하며 점수를 올립니다. 일정 점수를 넘으면 보스가 나오고, 보스를 잡으면 다음 스테이지로 넘어가는 구조가 끝없이 이어집니다. 게임 루프와 엔티티 구조부터 보스 패턴, 점수 저장까지 직접 설계했습니다.
 
-- **무한 스테이지 & 난이도 자동 스케일링**
-  - 스테이지가 올라갈수록 적 출현 빈도와 전투 난이도가 점진적으로 상승합니다.
-- **보스 AI 패턴 시스템**
-  - 시간 구간에 따라 **부채꼴 / 조준 / 원형 탄막** 등 단계별 패턴이 전환됩니다.
-- **리더보드(Top 5) 영구 저장**
-  - `scores.txt`에 **이니셜:점수** 형태로 저장되며, 재실행 후에도 랭킹이 유지됩니다.
-  - 동일 이니셜은 최고점만 갱신하고, 상위 5개만 유지합니다.
-- **동적 객체 관리**
-  - 적/미사일/아이템을 `ArrayList` 기반으로 관리하며, 생성/삭제가 빈번한 상황에 안정적으로 대응합니다.
-- **리소스 Safe Mode**
-  - 이미지/사운드 리소스가 누락되거나 로드 실패가 발생해도 게임이 중단되지 않도록 예외 처리 및 대체 렌더링을 제공합니다.
+## 주요 기능
 
----
+- **무한 스테이지:** 스테이지가 오를수록 적이 더 자주 나오고 난이도가 올라갑니다.
+- **보스 패턴:** 시간이 지남에 따라 부채꼴, 조준, 원형 탄막으로 패턴이 바뀝니다.
+- **Top 5 리더보드:** 점수를 `scores.txt`에 저장해 게임을 다시 켜도 순위가 유지됩니다.
+- **동적 객체 관리:** 적, 미사일, 아이템을 `ArrayList`로 관리해 생성과 삭제가 잦아도 안정적으로 동작합니다.
+- **리소스 예외 처리:** 이미지나 사운드 파일이 없거나 불러오지 못해도 게임이 멈추지 않고 대체 화면을 그립니다.
 
-## 🛠 기술 스택 (Tech Stack)
+## 기술 스택
 
-| Category | Technology |
+| 구분 | 사용 기술 |
 | :--- | :--- |
-| **Language** | Java (**JDK 17 이상 권장**) |
-| **GUI** | Java Swing, AWT |
-| **File I/O** | `java.io` (BufferedReader / BufferedWriter) |
-| **Sound** | `javax.sound.sampled` (AudioSystem, Clip) |
-| **IDE** | Eclipse |
-| **OS** | Windows / macOS (JVM 기반) |
+| 언어 | Java (JDK 17 이상 권장) |
+| GUI | Java Swing, AWT |
+| 파일 입출력 | `java.io` (BufferedReader, BufferedWriter) |
+| 사운드 | `javax.sound.sampled` (AudioSystem, Clip) |
+| 개발 환경 | Eclipse |
 
----
+## 실행 방법
 
-## 🎮 조작 방법 (Controls)
+**터미널**
 
-| 입력 | 동작 |
-| :--- | :--- |
-| 방향키 | 이동 |
-| Space | 발사 |
-| R | (Game Over 시) 재시작 |
-
----
-
-## 🚀 실행 방법 (Run Locally)
-
-### 1) Eclipse로 실행
-1. Eclipse에서 프로젝트를 Import 합니다.  
-2. **메인 클래스 `ShootingGame`** 을 실행합니다.  
-   - 패키지명은 `javaFinal` 기준입니다.
-
-### 2) 터미널에서 실행
 저장소 루트에서 실행해야 `images/`, `sounds/` 리소스를 찾을 수 있습니다.
 
 ```bash
@@ -59,46 +35,45 @@ javac -encoding UTF-8 -d bin src/javaFinal/*.java
 java -cp bin javaFinal.ShootingGame
 ```
 
-> `JDK 17` 이상 환경을 권장합니다.
+**Eclipse**
 
----
+1. 프로젝트를 Import합니다.
+2. `javaFinal` 패키지의 `ShootingGame` 클래스를 실행합니다.
 
-## 💾 점수 저장/리더보드 (Leaderboard)
+**조작**
 
-- 게임 오버 시 이니셜을 입력하면 점수가 저장됩니다.
-- 점수 파일: `scores.txt`
-- 저장 형식: `이니셜: 점수`
-- 정렬: 점수 내림차순, **Top 5 유지**
-- 동일 이니셜이 이미 존재하면 **더 높은 점수일 때만 갱신**
+| 입력 | 동작 |
+| :--- | :--- |
+| 방향키 | 이동 |
+| Space | 발사 |
+| R | 게임 오버 후 재시작 |
 
----
+## 구조
 
-## 🧩 아키텍처 요약 (Game Loop)
+게임은 입력 → 갱신 → 렌더링을 반복하는 게임 루프로 동작합니다.
 
-게임은 전형적인 **Game Loop (Input → Update → Render)** 구조로 동작합니다.
+- **입력:** `KeyListener`로 이동과 발사 입력을 상태 플래그로 관리합니다.
+- **갱신:** 별도 스레드에서 `Thread.sleep(16)`으로 약 60FPS마다 이동, 생성, 충돌 판정, 스테이지·보스 전환을 처리합니다.
+- **렌더링:** `paintComponent(Graphics g)`로 화면을 그립니다.
 
-- **Input**: KeyListener로 이동/발사 입력을 상태 플래그로 관리  
-- **Update**: 별도 스레드에서 `Thread.sleep(16)` 기반으로 약 60FPS 갱신  
-  - 이동, 스폰, 충돌 판정, 스테이지/보스 전환, 오브젝트 제거 등
-- **Render**: `paintComponent(Graphics g)`로 화면 출력  
-- **Persistence**: Game Over 시 점수 저장 → 다음 실행에서도 랭킹 유지
+| 클래스 | 역할 |
+| :--- | :--- |
+| `ShootingGame` | 메인 윈도우(JFrame)와 진입점 |
+| `GamePanel` | 게임 루프, 입력 처리, 렌더링 |
+| `GameWorld` | 점수·스테이지·게임 오버 상태, 객체 관리, 충돌 처리, 점수 저장 |
+| `Player`, `Enemy`, `Boss`, `Missile`, `Item` | 게임 엔티티 (상태와 update·draw) |
+| `ScoreEntry` | 점수 데이터 모델 (정렬용 Comparable) |
+| `SoundManager` | 배경음과 효과음 재생, 예외 처리 |
 
----
+## 리더보드
 
-## 🧱 주요 클래스 구성 (Core Classes)
+- 게임 오버 때 이니셜을 입력하면 `이니셜: 점수` 형식으로 `scores.txt`에 저장됩니다.
+- 점수 내림차순으로 상위 5개만 남깁니다.
+- 같은 이니셜이 있으면 더 높은 점수일 때만 갱신합니다.
 
-- **ShootingGame**: 게임 메인 윈도우(JFrame), 진입점(main)
-- **GamePanel**: 게임 루프/입력 처리/렌더링 담당
-- **GameWorld**: 게임 상태(점수/스테이지/게임오버), 오브젝트 관리, 충돌 처리, 점수 저장/로드
-- **Player / Enemy / Boss / Missile / Item**: 게임 엔티티(상태 + update/draw 책임)
-- **ScoreEntry**: 점수 데이터 모델(정렬을 위한 Comparable)
-- **SoundManager**: 배경음/효과음 재생 및 예외 처리
+## 앞으로 할 일
 
----
-
-## 🔧 향후 개선 아이디어 (Future Work)
-
-- 스테이지별 적 타입 다양화 및 패턴 확장
-- 아이템 종류 확장(방어막, 폭탄 등) 및 밸런스 조정
-- 메뉴/난이도 선택/사운드 설정 등 UI 기능 보강
-- MVC 분리 수준을 높이는 리팩토링
+- 스테이지별 적 종류와 패턴 늘리기
+- 방어막, 폭탄 같은 아이템 추가와 밸런스 조정
+- 메뉴, 난이도 선택, 사운드 설정 화면 추가
+- MVC 구조로 더 나누는 리팩터링
